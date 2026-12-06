@@ -195,3 +195,15 @@ td input[type=number] { width: 4.5em; }
 .club-panels { grid-template-columns: minmax(0, 1.17fr) minmax(0, 1fr); }
 .club-panels table { min-width: max-content; }
 @media (max-width: 800px) { .club-panels { grid-template-columns: minmax(0, 1fr); } }
+
+@media (min-width: 641px) {
+  .apphead {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    padding: clamp(20px, 2.5vw, 29px);
+  }
+  .head-controls { display: contents; }
+  .apphead .icon { grid-row: 1; grid-column: 1; align-self: start; margin-top: 5px; }
+  .apphead .source-link { grid-row: 1; grid-column: 3; justify-self: end; }
+  .apphead > :last-child { grid-row: 1; grid-column: 2; }
+}

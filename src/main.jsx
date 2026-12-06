@@ -7,7 +7,10 @@ function App() {
   return <>
     <main className="wrap">
       <header className="apphead">
-        <span className="icon" aria-hidden="true" style={{ '--tint': "#e4edff", '--tone': "#254e9f" }}>♜</span>
+        <div className="head-controls">
+          <span className="icon" aria-hidden="true">♜</span>
+          <a className="source-link" href="https://github.com/akaka63/soccer-team-manager">GitHub</a>
+        </div>
         <div><h1>サッカー監督・チーム経営ゲーム</h1><p>編成と補強を決め、リーグ優勝を目指す。</p></div>
       </header>
       <Manager />

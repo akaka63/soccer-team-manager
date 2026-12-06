@@ -144,7 +144,7 @@ export function Manager() {
       <Metric label="クラブ資金">{yen(funds)}</Metric>
       <Metric label="順位">{standings.findIndex(team => team.id === 0) + 1} 位</Metric>
     </div>
-    <section className="panel stack">
+    <section className="panel stack match-panel">
       <h2>{opponent ? '次の試合 · ' + opponent : 'シーズン終了'}</h2>
       <div className="fields">
         <Field label="フォーメーション"><select value={formation} onChange={event => selectLineup(event.target.value)}>
@@ -162,7 +162,7 @@ export function Manager() {
       <p className="muted">{breakdown}</p>
       <p className="status" aria-live="polite">{message || logs[0] || 'リーグ戦は全10節です。'}</p>
     </section>
-    <div className="split equal">
+    <div className="split club-panels">
       <section className="panel">
         <h2>所属選手</h2>
         <div className="scroll" tabIndex={0}><table>

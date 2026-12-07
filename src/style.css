@@ -207,3 +207,7 @@ td input[type=number] { width: 4.5em; }
   .apphead .source-link { grid-row: 1; grid-column: 3; justify-self: end; }
   .apphead > :last-child { grid-row: 1; grid-column: 2; }
 }
+
+:root { background: #13172a; color: var(--ink); --accent: #b5c5ff; --surface: #1d233b; --well: color-mix(in srgb, #13172a 72%, #1d233b); --line: #343d60; --soft-line: #343d60; }
+
+.apphead,.metrics>.metric{background:#232943}.match-panel{border-left:4px solid var(--accent)}.roster-tools .field{grid-template-columns:auto minmax(0,1fr);align-items:center}.club-panels table{white-space:nowrap}

@@ -106,6 +106,7 @@ function playMatch(season) {
 
 export function Manager() {
   const [season, setSeason] = useState(newSeason);
+  const [position, setPosition] = useState('all');
   const { squad, market, teams, funds, formation, tactic, selected, logs, message } = season;
   const standings = rank(teams);
   const nextMatch = fixtures[logs.length]?.find(pair => pair.includes(0));
@@ -164,10 +165,13 @@ export function Manager() {
     </section>
     <div className="split club-panels">
       <section className="panel">
-        <h2>所属選手</h2>
+        <div className="panel-head roster-tools"><h2>所属選手</h2>
+          <Field label="ポジション"><select value={position} onChange={event => setPosition(event.target.value)}>
+            <option value="all">全ポジション</option>{positions.map(role => <option key={role}>{role}</option>)}
+          </select></Field></div>
         <div className="scroll" tabIndex={0}><table>
           <thead><tr><th>先発</th><th>選手</th><th>位置</th><th>能力</th><th>疲労</th><th>売却</th></tr></thead>
-          <tbody>{squad.map(player => {
+          <tbody>{squad.filter(player => position === 'all' || player.pos === position).map(player => {
             const sale = yen(Math.round(playerPrice(player) * .65));
             return <tr key={player.id}>
               <td><input type="checkbox" aria-label={player.name + 'を先発'} checked={selected.includes(player.id)} onChange={event =>
